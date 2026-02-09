@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Repository\ModelesRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: ModelesRepository::class)]
 class Modeles
@@ -54,6 +56,19 @@ class Modeles
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $page = null;
 
+    #[ORM\OneToMany(mappedBy: 'modele', targetEntity: ModelesFiles::class)]
+    private Collection $modelesFiles;
+
+    public function __construct()
+    {
+        $this->modelesFiles = new ArrayCollection();
+    }
+
+    public function getModelesFiles(): Collection
+    {
+        return $this->modelesFiles;
+    }
+
     public function getId(): ?string
     {
         return $this->id;
@@ -67,7 +82,6 @@ class Modeles
     public function setStatus(string $status): static
     {
         $this->status = $status;
-
         return $this;
     }
 
@@ -79,7 +93,6 @@ class Modeles
     public function setSort(int $sort): static
     {
         $this->sort = $sort;
-
         return $this;
     }
 
@@ -91,7 +104,6 @@ class Modeles
     public function setUserCreated(string $user_created): static
     {
         $this->user_created = $user_created;
-
         return $this;
     }
 
@@ -103,7 +115,6 @@ class Modeles
     public function setDateCreated(string $date_created): static
     {
         $this->date_created = $date_created;
-
         return $this;
     }
 
@@ -115,7 +126,6 @@ class Modeles
     public function setUserUpdated(string $user_updated): static
     {
         $this->user_updated = $user_updated;
-
         return $this;
     }
 
@@ -127,7 +137,6 @@ class Modeles
     public function setDateUpdated(string $date_updated): static
     {
         $this->date_updated = $date_updated;
-
         return $this;
     }
 
@@ -139,7 +148,6 @@ class Modeles
     public function setTitle(string $title): static
     {
         $this->title = $title;
-
         return $this;
     }
 
@@ -151,7 +159,6 @@ class Modeles
     public function setDescription(string $description): static
     {
         $this->description = $description;
-
         return $this;
     }
 
@@ -163,7 +170,6 @@ class Modeles
     public function setVariation(string $variation): static
     {
         $this->variation = $variation;
-
         return $this;
     }
 
@@ -175,7 +181,6 @@ class Modeles
     public function setPrice(?int $price): static
     {
         $this->price = $price;
-
         return $this;
     }
 
@@ -187,7 +192,6 @@ class Modeles
     public function setThumbnail(?string $thumbnail): static
     {
         $this->thumbnail = $thumbnail;
-
         return $this;
     }
 
@@ -199,7 +203,6 @@ class Modeles
     public function setAvailability(?string $availability): static
     {
         $this->availability = $availability;
-
         return $this;
     }
 
@@ -211,7 +214,6 @@ class Modeles
     public function setBanner(?string $banner): static
     {
         $this->banner = $banner;
-
         return $this;
     }
 
@@ -223,7 +225,6 @@ class Modeles
     public function setPage(?string $page): static
     {
         $this->page = $page;
-
         return $this;
     }
 }

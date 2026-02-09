@@ -12,38 +12,38 @@ class ModelesFiles
     #[ORM\Column]
     private ?string $id = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $modeles_id = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'modeles_id', referencedColumnName: 'id', nullable: false)]
+    private ?Modeles $modele = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $directus_files_id = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'directus_files_id', referencedColumnName: 'id', nullable: false)]
+    private ?DirectusFiles $directusFile = null;
 
     public function getId(): ?string
     {
         return $this->id;
     }
 
-    public function getModelesId(): ?string
+    public function getModele(): ?Modeles
     {
-        return $this->modeles_id;
+        return $this->modele;
     }
 
-    public function setModelesId(string $modeles_id): static
+    public function setModele(?Modeles $modele): static
     {
-        $this->modeles_id = $modeles_id;
-
+        $this->modele = $modele;
         return $this;
     }
 
-    public function getDirectusFilesId(): ?string
+    public function getDirectusFile(): ?DirectusFiles
     {
-        return $this->directus_files_id;
+        return $this->directusFile;
     }
 
-    public function setDirectusFilesId(string $directus_files_id): static
+    public function setDirectusFile(?DirectusFiles $directusFile): static
     {
-        $this->directus_files_id = $directus_files_id;
-
+        $this->directusFile = $directusFile;
         return $this;
     }
 }

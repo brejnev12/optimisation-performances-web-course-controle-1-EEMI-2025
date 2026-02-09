@@ -30,8 +30,9 @@ class Galaxy
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $date_updated = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $modele = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'modele', referencedColumnName: 'id', nullable: false)]
+    private ?Modeles $modele = null;
 
     #[ORM\Column(length: 255)]
     private ?string $title = null;
@@ -52,7 +53,6 @@ class Galaxy
     public function setStatus(string $status): static
     {
         $this->status = $status;
-
         return $this;
     }
 
@@ -64,7 +64,6 @@ class Galaxy
     public function setSort(?int $sort): static
     {
         $this->sort = $sort;
-
         return $this;
     }
 
@@ -76,7 +75,6 @@ class Galaxy
     public function setUserCreated(string $user_created): static
     {
         $this->user_created = $user_created;
-
         return $this;
     }
 
@@ -88,7 +86,6 @@ class Galaxy
     public function setDateCreated(string $date_created): static
     {
         $this->date_created = $date_created;
-
         return $this;
     }
 
@@ -100,7 +97,6 @@ class Galaxy
     public function setUserUpdated(string $user_updated): static
     {
         $this->user_updated = $user_updated;
-
         return $this;
     }
 
@@ -112,19 +108,17 @@ class Galaxy
     public function setDateUpdated(string $date_updated): static
     {
         $this->date_updated = $date_updated;
-
         return $this;
     }
 
-    public function getModele(): ?string
+    public function getModele(): ?Modeles
     {
         return $this->modele;
     }
 
-    public function setModele(string $modele): static
+    public function setModele(?Modeles $modele): static
     {
         $this->modele = $modele;
-
         return $this;
     }
 
@@ -136,7 +130,6 @@ class Galaxy
     public function setTitle(string $title): static
     {
         $this->title = $title;
-
         return $this;
     }
 
@@ -148,7 +141,6 @@ class Galaxy
     public function setDescription(string $description): static
     {
         $this->description = $description;
-
         return $this;
     }
 }
