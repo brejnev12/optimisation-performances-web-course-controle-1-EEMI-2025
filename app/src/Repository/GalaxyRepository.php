@@ -23,7 +23,7 @@ class GalaxyRepository extends ServiceEntityRepository
         ->leftJoin('g.modele', 'm')
         ->leftJoin('m.modelesFiles', 'mf')
         ->leftJoin('mf.directusFile', 'f')
-        ->setMaxResults(10)
+        ->setMaxResults(100)
         ->getQuery()
         ->getResult();
     }
