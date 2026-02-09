@@ -19,14 +19,13 @@ class GalaxyRepository extends ServiceEntityRepository
      public function findCarouselData(): array
     {
         return $this->createQueryBuilder('g')
-            ->leftJoin('g.modele', 'm')
-            ->addSelect('m')
-            ->leftJoin('m.modelesFiles', 'mf')
-            ->addSelect('mf')
-            ->leftJoin('mf.directusFile', 'f')
-            ->addSelect('f')
-            ->getQuery()
-            ->getResult();
+        ->select('DISTINCT g, m, mf, f')
+        ->leftJoin('g.modele', 'm')
+        ->leftJoin('m.modelesFiles', 'mf')
+        ->leftJoin('mf.directusFile', 'f')
+        ->setMaxResults(10)
+        ->getQuery()
+        ->getResult();
     }
 
     
